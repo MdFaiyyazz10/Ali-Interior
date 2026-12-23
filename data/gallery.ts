@@ -3,7 +3,7 @@
  * To use a real photo: overwrite the .jpg with the same file name, then set `placeholder: false`
  * (removes the "Sample" tag) and, if the new photo has a different shape, update width/height.
  */
-export type GalleryCategory = "Ceilings" | "Wall Paneling" | "TV Units" | "Jali" | "Mouldings";
+export type GalleryCategory = "Ceilings" | "Wall Paneling" | "TV Units" | "Bed Back" | "Jali" | "Beading Frame" | "Mouldings";
 
 export type GalleryItem = {
   id: string;
@@ -20,7 +20,7 @@ export type GalleryItem = {
   showInGallery?: boolean;
 };
 
-export const galleryCategories: GalleryCategory[] = ["Ceilings", "Wall Paneling", "TV Units", "Jali", "Mouldings"];
+export const galleryCategories: GalleryCategory[] = ["Ceilings", "Wall Paneling", "Bed Back", "TV Units", "Jali", "Beading Frame", "Mouldings"];
 
 export const gallery: GalleryItem[] = [
   { id: "ceiling-01", file: "ceiling-01.jpg", title: "Curved cove ceiling", category: "Ceilings", width: 736, height: 1104, alt: "Curved POP false ceiling with warm cove lighting and a chandelier in a living room, Nagpur", placeholder: true, featured: true },
@@ -40,10 +40,10 @@ export const gallery: GalleryItem[] = [
   { id: "armstrong-02", file: "armstrong-02.jpg", title: "Armstrong tile ceiling", category: "Ceilings", width: 735, height: 1304, alt: "Finished Armstrong grid ceiling with white mineral tiles along a long corridor", placeholder: true },
   { id: "cornice-01", file: "cornice-01.jpg", title: "Cornice profiles and ceiling roses", category: "Mouldings", width: 675, height: 1200, alt: "Range of plaster cornice profiles in different sizes with decorative ceiling roses and corner pieces", placeholder: true },
   { id: "cornice-02", file: "cornice-02.jpg", title: "Crown cornice moulding", category: "Mouldings", width: 736, height: 736, alt: "Close view of a layered white crown cornice moulding at the corner where wall meets ceiling", placeholder: true },
-  { id: "wall-02", file: "wall-02.jpg", title: "Bed back paneling with wavy fluted wall", category: "Wall Paneling", width: 736, height: 1104, alt: "Bed back wall with wavy fluted panel edge lit by warm LED strip above a upholstered headboard", placeholder: true },
-  { id: "bed-01", file: "bed-01.jpg", title: "Bed back with glowing moon panel", category: "Wall Paneling", width: 736, height: 1097, alt: "Bedroom bed back wall with a large backlit moon panel on a fluted wood wall and cove ceiling", placeholder: true },
-  { id: "bed-02", file: "bed-02.jpg", title: "Moon and cloud bed back design", category: "Wall Paneling", width: 736, height: 1104, alt: "Bed back wall with a backlit moon circle, cloud-shaped edge lighting and hanging star lights", placeholder: true },
-  { id: "bed-03", file: "bed-03.jpg", title: "Arched fluted bed back panels", category: "Wall Paneling", width: 735, height: 1082, alt: "Bed back wall with three arched fluted wood panels with edge light and a crystal chandelier", placeholder: true },
+  { id: "wall-02", file: "wall-02.jpg", title: "Bed back paneling with wavy fluted wall", category: "Bed Back", width: 736, height: 1104, alt: "Bed back wall with wavy fluted panel edge lit by warm LED strip above a upholstered headboard", placeholder: true },
+  { id: "bed-01", file: "bed-01.jpg", title: "Bed back with glowing moon panel", category: "Bed Back", width: 736, height: 1097, alt: "Bedroom bed back wall with a large backlit moon panel on a fluted wood wall and cove ceiling", placeholder: true },
+  { id: "bed-02", file: "bed-02.jpg", title: "Moon and cloud bed back design", category: "Bed Back", width: 736, height: 1104, alt: "Bed back wall with a backlit moon circle, cloud-shaped edge lighting and hanging star lights", placeholder: true },
+  { id: "bed-03", file: "bed-03.jpg", title: "Arched fluted bed back panels", category: "Bed Back", width: 735, height: 1082, alt: "Bed back wall with three arched fluted wood panels with edge light and a crystal chandelier", placeholder: true },
   { id: "wall-03", file: "wall-03.jpg", title: "Wood slat wall paneling", category: "Wall Paneling", width: 736, height: 736, alt: "Full-height wood-finish slat wall paneling with fine vertical grooves", placeholder: true },
   { id: "wall-04", file: "wall-04.jpg", title: "Grey fluted wall with floating bench", category: "Wall Paneling", width: 736, height: 981, alt: "Grey fluted wall paneling wrapping a corner above a floating marble bench", placeholder: true },
   { id: "tv-02", file: "tv-02.jpg", title: "Modular TV unit with slatted wall", category: "TV Units", width: 736, height: 1104, alt: "Modular floating TV unit with a black marble panel, backlit edge and slatted wall paneling", placeholder: true },
@@ -51,8 +51,8 @@ export const gallery: GalleryItem[] = [
   { id: "jali-02", file: "jali-02.jpg", title: "3D geometric POP ceiling", category: "Jali", width: 736, height: 981, alt: "3D geometric pyramid pattern POP ceiling inside a stepped ceiling border with ceiling fans", placeholder: true },
   { id: "jali-03", file: "jali-03.jpg", title: "3D diamond pattern POP ceiling", category: "Jali", width: 706, height: 937, alt: "Full ceiling covered with 3D diamond pattern POP panels in white with recessed spotlights", placeholder: true },
   { id: "jali-04", file: "jali-04.jpg", title: "Backlit 3D panel ceiling", category: "Jali", width: 735, height: 986, alt: "Recessed ceiling section with 3D cushion-pattern panels lit by a warm LED cove strip", placeholder: true },
-  { id: "moulding-01", file: "moulding-01.jpg", title: "Beading frame wall moulding", category: "Mouldings", width: 736, height: 736, alt: "White beading frame moulding panels fitted on a grey wall, with a large central frame for a TV", placeholder: true, featured: true },
-  { id: "moulding-02", file: "moulding-02.jpg", title: "Classic frame moulding wall", category: "Mouldings", width: 736, height: 736, alt: "Classic raised frame moulding panels in white across a full wall, with a spotlight on the central panel", placeholder: true },
+  { id: "moulding-01", file: "moulding-01.jpg", title: "Beading frame wall moulding", category: "Beading Frame", width: 736, height: 736, alt: "White beading frame moulding panels fitted on a grey wall, with a large central frame for a TV", placeholder: true, featured: true },
+  { id: "moulding-02", file: "moulding-02.jpg", title: "Classic frame moulding wall", category: "Beading Frame", width: 736, height: 736, alt: "Classic raised frame moulding panels in white across a full wall, with a spotlight on the central panel", placeholder: true },
 ];
 
 /**
