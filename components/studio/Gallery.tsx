@@ -51,7 +51,6 @@ export function Gallery() {
           </AnimatePresence>
         </motion.ul>
         {shown.length === 0 && <p className="muted mt-8">{d.empty}</p>}
-        {shown.some((g) => g.placeholder) && <p className="muted mt-8 text-sm">{d.samplesNote}</p>}
       </div>
     </section>
   );

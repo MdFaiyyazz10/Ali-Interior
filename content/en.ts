@@ -119,7 +119,6 @@ export const en = {
     galleryTitle: "Ideas by type",
     all: "All",
     sample: "Sample",
-    samplesNote: "Sample visuals shown. Real project photos will replace them.",
     empty: "Nothing in this category yet.",
   },
 
