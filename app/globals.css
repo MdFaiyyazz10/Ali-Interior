@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ───────────── Design tokens ─────────────
+   Contrast notes (checked):
+   - gold #C9A24B / light-gold / champagne on ink or espresso: 7:1+  ✔ (use freely on dark)
+   - on ivory/warm-white use walnut #7A5C45 (5.4:1) for small text, ink for body.
+     deep-gold #9C7A2E (3.5:1) is for large headings, thin rules and icons only.
+*/
+:root {
+  --ink: #141210;
+  --espresso: #1e1a16;
+  --walnut: #7a5c45;
+  --gold: #c9a24b;
+  --gold-light: #f1d48a;
+  --gold-deep: #9c7a2e;
+  --champagne: #e8d9b8;
+  --ivory: #f6f1e7;
+  --warm-white: #fbf8f2;
+  --gold-gradient: linear-gradient(120deg, #9c7a2e 0%, #c9a24b 30%, #f1d48a 55%, #c9a24b 80%, #9c7a2e 100%);
+  --nav-h: 4.5rem;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-espresso: var(--espresso);
+  --color-walnut: var(--walnut);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --color-champagne: var(--champagne);
+  --color-ivory: var(--ivory);
+  --color-warm-white: var(--warm-white);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  background: var(--ink);
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+::selection { background: var(--gold); color: var(--ink); }
+
+/* ───────────── Focus (keyboard) ───────────── */
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-ivory :focus-visible { outline-color: var(--gold-deep); }
+
+/* ───────────── Surfaces ───────────── */
+.section-dark { background: var(--ink); color: var(--ivory); }
+.section-espresso { background: var(--espresso); color: var(--ivory); }
+.section-ivory { background: var(--ivory); color: var(--ink); }
+.section-ivory .muted { color: #5a4a3c; }
+.section-dark .muted, .section-espresso .muted { color: rgb(232 217 184 / 0.78); }
+
+/* Plaster grain overlay. Add class "grain" to any relatively-positioned section. */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("/grain.png");
+  background-size: 96px 96px;
+}
+.section-ivory.grain::after { opacity: 0.09; mix-blend-mode: multiply; }
+
+/* ───────────── Typography helpers ───────────── */
+.font-display { font-family: var(--font-display); }
+
+.display-xl { font-family: var(--font-display); font-weight: 500; line-height: 0.98; letter-spacing: -0.02em; font-size: clamp(2.9rem, 9vw, 7rem); }
+.display-lg { font-family: var(--font-display); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; font-size: clamp(2.3rem, 6vw, 4.75rem); }
+.display-md { font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; font-size: clamp(1.75rem, 3.6vw, 2.75rem); }
+
+/* Gradient gold text: headings only */
+.text-gold-gradient {
+  background: var(--gold-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Small-caps label with thin gold rule */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.label::before { content: ""; width: 2.25rem; height: 1px; background: currentColor; opacity: 0.8; }
+.section-ivory .label { color: var(--walnut); }
+
+.gold-rule { height: 1px; border: 0; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent); opacity: 0.55; }
+.hairline { border: 1px solid rgb(201 162 75 / 0.28); }
+
+/* Glass: small floating elements only */
+.glass {
+  background: rgb(20 18 16 / 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgb(241 212 138 / 0.22);
+}
+
+/* Cursor glow (desktop only; element rendered by <CursorGlow/>) */
+.cursor-glow {
+  position: fixed; left: 0; top: 0; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem;
+  pointer-events: none; z-index: 40;
+  background: radial-gradient(circle, rgb(241 212 138 / 0.11) 0%, rgb(201 162 75 / 0.05) 35%, transparent 65%);
+  mix-blend-mode: screen;
+  opacity: 0; transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+/* Marquee (used on Home, Phase 2) */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Floating buttons soft pulse */
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.45); } 100% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0); } }
+.pulse-ring { animation: ring 2.8s ease-out infinite; }
+
+/* Skip link */
+.skip-link {
+  position: fixed; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--gold); color: var(--ink); padding: 0.75rem 1.1rem; border-radius: 0.5rem; font-weight: 700;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ───────────── Reduced motion ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track { animation: none; }
+  .cursor-glow { display: none; }
+}
+
+/* ───────────── Hero / cove light (CSS fallback scene) ───────────── */
+@keyframes cove-pulse { 0%,100% { opacity: 0.75; } 50% { opacity: 1; } }
+.cove-pulse { animation: cove-pulse 5s ease-in-out infinite; }
+
+/* Fluted wall: vertical grooves with highlight + shadow */
+.fluted {
+  background-color: #3a2c22;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.45) 0 3px, rgb(241 212 138 / 0.10) 3px 5px, rgb(122 92 69 / 0.55) 5px 22px, rgb(0 0 0 / 0.3) 22px 26px);
+}
+
+/* Native details accordion (FAQ) */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
