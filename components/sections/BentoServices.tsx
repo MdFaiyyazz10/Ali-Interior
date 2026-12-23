@@ -3,7 +3,7 @@ import { business } from "@/data/business";
 import { t } from "@/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { ServiceVisual } from "@/components/ui/ServiceVisual";
+import { ServiceMedia } from "@/components/ui/ServiceMedia";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { ArrowIcon } from "@/components/ui/Icons";
 
@@ -33,7 +33,7 @@ export function BentoServices() {
             <Reveal key={tile.id} delay={i * 0.06} className={tile.span}>
               <TiltCard className="h-full">
                 <Link href="/services" className="relative flex h-full min-h-[inherit] flex-col justify-end overflow-hidden rounded-2xl border border-gold/25 bg-espresso p-6">
-                  <ServiceVisual id={tile.id} className="absolute inset-0 h-full w-full opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                  <ServiceMedia id={tile.id} sizes="(min-width:768px) 40vw, 100vw" className="absolute inset-0 h-full w-full opacity-90 transition-transform duration-700 group-hover:scale-105" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
                   <div className="relative">
                     <h3 className="font-display text-2xl sm:text-3xl">{byId[tile.id].name}</h3>

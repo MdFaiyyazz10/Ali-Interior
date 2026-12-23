@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { waLink } from "@/lib/contact";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { ServiceVisual } from "@/components/ui/ServiceVisual";
+import { ServiceMedia } from "@/components/ui/ServiceMedia";
 import { Button } from "@/components/ui/Button";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -31,7 +31,7 @@ export default function ServicesPage() {
               <Reveal>
                 <div className={`grid items-center gap-8 md:grid-cols-12 md:gap-14 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
                   <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold/25 bg-gradient-to-br ${tints[i]} md:col-span-6`}>
-                    <ServiceVisual id={s.id} className="absolute inset-0 h-full w-full" />
+                    <ServiceMedia id={s.id} sizes="(min-width:768px) 50vw, 100vw" className="absolute inset-0 h-full w-full" />
                     <span aria-hidden className="absolute left-5 top-4 font-display text-5xl text-gold/70">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <div className="md:col-span-6">

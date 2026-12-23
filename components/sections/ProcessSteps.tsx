@@ -1,11 +1,14 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { t } from "@/content";
+import { gallery, processPhotos } from "@/data/gallery";
 import { Button } from "@/components/ui/Button";
 
 function Step({ i, title, text }: { i: number; title: string; text: string }) {
+  const photo = gallery.find((g) => g.id === processPhotos[i]);
   const ref = useRef<HTMLLIElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 30%"] });
@@ -26,6 +29,11 @@ function Step({ i, title, text }: { i: number; title: string; text: string }) {
         <p className="label">Step {i + 1} of {t.process.steps.length}</p>
         <h2 className="display-md mt-4">{title}</h2>
         <p className="muted mt-4 max-w-lg text-lg">{text}</p>
+        {photo && (
+          <div className="relative mt-7 aspect-[4/3] max-w-md overflow-hidden rounded-2xl border border-gold/25">
+            <Image src={`/gallery/${photo.file}`} alt={photo.alt} fill sizes="(min-width:768px) 28rem, 90vw" className="object-cover" />
+          </div>
+        )}
       </motion.div>
     </li>
   );

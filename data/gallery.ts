@@ -16,21 +16,52 @@ export type GalleryItem = {
   placeholder: boolean;
   /** show on Home "featured designs" */
   featured?: boolean;
+  /** set false for photos used only on Services / Process (not shown in the Designs gallery) */
+  showInGallery?: boolean;
 };
 
 export const galleryCategories: GalleryCategory[] = ["Ceilings", "Wall Paneling", "TV Units", "Jali", "Mouldings"];
 
 export const gallery: GalleryItem[] = [
-  { id: "ceiling-01", file: "ceiling-01.jpg", title: "Simple cove ceiling", category: "Ceilings", width: 1200, height: 1500, alt: "POP false ceiling with a single gold cove light line, Nagpur", placeholder: true, featured: true },
-  { id: "ceiling-02", file: "ceiling-02.jpg", title: "Double cove ceiling", category: "Ceilings", width: 1200, height: 1200, alt: "Double cove POP ceiling with two glowing light layers", placeholder: true, featured: true },
-  { id: "wall-01", file: "wall-01.jpg", title: "Fluted wall panel", category: "Wall Paneling", width: 1200, height: 1500, alt: "Fluted wall panel with vertical grooves in warm light", placeholder: true, featured: true },
-  { id: "tv-01", file: "tv-01.jpg", title: "TV unit wall", category: "TV Units", width: 1200, height: 1200, alt: "POP TV unit wall with framed panel and concealed light", placeholder: true, featured: true },
-  { id: "jali-01", file: "jali-01.jpg", title: "POP jali screen", category: "Jali", width: 1200, height: 1500, alt: "POP jali design with diamond lattice pattern", placeholder: true, featured: true },
-  { id: "ceiling-03", file: "ceiling-03.jpg", title: "Box / coffered ceiling", category: "Ceilings", width: 1200, height: 1500, alt: "Box coffered POP ceiling with gold-lit panels", placeholder: true },
-  { id: "ceiling-04", file: "ceiling-04.jpg", title: "Round ceiling", category: "Ceilings", width: 1200, height: 1200, alt: "Round POP ceiling design with circular cove light", placeholder: true },
+  { id: "ceiling-01", file: "ceiling-01.jpg", title: "Curved cove ceiling", category: "Ceilings", width: 736, height: 1104, alt: "Curved POP false ceiling with warm cove lighting and a chandelier in a living room, Nagpur", placeholder: true, featured: true },
+  { id: "ceiling-02", file: "ceiling-02.jpg", title: "Double cove ceiling", category: "Ceilings", width: 1212, height: 1297, alt: "Stepped double cove POP ceiling with warm light above a living room with marble TV wall", placeholder: true, featured: true },
+  { id: "wall-01", file: "wall-01.jpg", title: "Fluted wall panel with cove light", category: "Wall Paneling", width: 480, height: 600, alt: "Wood-finish fluted wall panel lit by a warm cove light along the ceiling edge", placeholder: true, featured: true },
+  { id: "tv-01", file: "tv-01.jpg", title: "TV unit wall", category: "TV Units", width: 1280, height: 960, alt: "TV unit wall with marble panel, fluted wood paneling and warm edge lighting under a cove ceiling", placeholder: true, featured: true },
+  { id: "jali-01", file: "jali-01.jpg", title: "Backlit pattern panels", category: "Jali", width: 640, height: 960, alt: "Backlit gypsum ceiling panels with a diamond line pattern and glowing rounded edges", placeholder: true, featured: true },
+  { id: "ceiling-03", file: "ceiling-03.jpg", title: "Layered cove with box panels", category: "Ceilings", width: 736, height: 981, alt: "Layered gypsum false ceiling with cove light and four rounded backlit box panels around a pendant light in a bedroom", placeholder: true },
+  { id: "ceiling-04", file: "ceiling-04.jpg", title: "Rounded cove with strip lights", category: "Ceilings", width: 736, height: 1104, alt: "Rounded-corner gypsum ceiling with warm cove light and linear strip lights above a bedroom", placeholder: true },
+  { id: "ceiling-05", file: "ceiling-05.jpg", title: "Layered ceiling with green accent", category: "Ceilings", width: 735, height: 919, alt: "Gypsum false ceiling with a green painted inner layer, curved cove light and fan above a bedroom with fluted wall panel", placeholder: true, featured: true },
+  { id: "ceiling-06", file: "ceiling-06.jpg", title: "Layered ceiling with blue cove light", category: "Ceilings", width: 640, height: 960, alt: "Multi-layer gypsum ceiling with blue cove lighting, dark recessed boxes, spotlights and a chandelier", placeholder: true },
+  { id: "punning-01", file: "punning-01.jpg", title: "Wall punning", category: "Wall Paneling", width: 736, height: 736, alt: "Worker applying smooth punning coat on a wall with a steel trowel", placeholder: true, showInGallery: false },
+  { id: "plastering-01", file: "plastering-01.jpg", title: "Wall plastering at site", category: "Wall Paneling", width: 675, height: 1200, alt: "Plasterer finishing a wall on a scaffold plank at a building site", placeholder: true, showInGallery: false },
+  { id: "shera-01", file: "shera-01.jpg", title: "Shera sheet ceiling, wood-grain white", category: "Ceilings", width: 736, height: 981, alt: "Wood-grain Shera cement sheet ceiling in white, fitted in long planks with light wiring points", placeholder: true },
+  { id: "shera-02", file: "shera-02.jpg", title: "Shera sheet ceiling, walnut finish", category: "Ceilings", width: 736, height: 1309, alt: "Wood-grain Shera cement sheet ceiling planks in a dark walnut finish", placeholder: true },
   { id: "wall-02", file: "wall-02.jpg", title: "Bed back paneling", category: "Wall Paneling", width: 1200, height: 1200, alt: "Gypsum bed back wall paneling with framed mouldings", placeholder: true },
-  { id: "tv-02", file: "tv-02.jpg", title: "TV unit with side niches", category: "TV Units", width: 1200, height: 1500, alt: "TV unit with tall side niches and edge lighting", placeholder: true },
+  { id: "wall-03", file: "wall-03.jpg", title: "Wood slat wall paneling", category: "Wall Paneling", width: 736, height: 736, alt: "Full-height wood-finish slat wall paneling with fine vertical grooves", placeholder: true },
+  { id: "wall-04", file: "wall-04.jpg", title: "Grey fluted wall with floating bench", category: "Wall Paneling", width: 736, height: 981, alt: "Grey fluted wall paneling wrapping a corner above a floating marble bench", placeholder: true },
+  { id: "tv-02", file: "tv-02.jpg", title: "Modular TV unit with slatted wall", category: "TV Units", width: 736, height: 1104, alt: "Modular floating TV unit with a black marble panel, backlit edge and slatted wall paneling", placeholder: true },
+  { id: "tv-03", file: "tv-03.jpg", title: "Modular TV unit with marble panel", category: "TV Units", width: 736, height: 1104, alt: "Modular floating TV unit with a marble feature panel, slatted wood side panels and concealed edge lighting", placeholder: true, featured: true },
   { id: "jali-02", file: "jali-02.jpg", title: "Circular jali pattern", category: "Jali", width: 1200, height: 1200, alt: "POP jali design with circular repeating pattern", placeholder: true },
-  { id: "moulding-01", file: "moulding-01.jpg", title: "Cornice moulding", category: "Mouldings", width: 1200, height: 1500, alt: "Decorative POP cornice moulding along the ceiling edge", placeholder: true },
-  { id: "moulding-02", file: "moulding-02.jpg", title: "Ceiling rose moulding", category: "Mouldings", width: 1200, height: 1200, alt: "Layered POP moulding frame design", placeholder: true },
+  { id: "moulding-01", file: "moulding-01.jpg", title: "Beading frame wall moulding", category: "Mouldings", width: 736, height: 736, alt: "White beading frame moulding panels fitted on a grey wall, with a large central frame for a TV", placeholder: true, featured: true },
+  { id: "moulding-02", file: "moulding-02.jpg", title: "Classic frame moulding wall", category: "Mouldings", width: 736, height: 736, alt: "Classic raised frame moulding panels in white across a full wall, with a spotlight on the central panel", placeholder: true },
 ];
+
+/**
+ * Which gallery photo represents a service (Home bento + Services page).
+ * Services not listed here keep their drawn artwork. Change the ids to swap photos.
+ */
+export const servicePhotos: Record<string, string> = {
+  "pop-false-ceiling": "ceiling-01",
+  "fluted-wall-design": "wall-01",
+  "tv-unit": "tv-03",
+  "pop-jali-design": "jali-01",
+  "moulding-cornice": "moulding-01",
+  "wall-punning": "punning-01",
+  "shera-sheet-work": "shera-02",
+};
+
+/** Photo shown beside a Process step (0-based step number -> gallery id). */
+export const processPhotos: Record<number, string> = {
+  3: "plastering-01", // Execution
+  4: "punning-01", // Finishing & handover
+};

@@ -12,11 +12,14 @@ import { Button } from "@/components/ui/Button";
 
 const items = gallery.filter((g) => g.featured);
 
+/** Scroll distance spent on the slider, as a fraction of its sideways travel. Lower = you pass it faster. */
+const SCROLL_COST = 0.45;
+
 function Card({ item, i }: { item: (typeof items)[number]; i: number }) {
   return (
-    <figure className="relative h-[62svh] w-[78vw] shrink-0 snap-center overflow-hidden rounded-2xl border border-gold/25 bg-espresso sm:w-[52vw] md:h-[68svh] md:w-[34vw]">
+    <figure className="relative text-ivory h-[62svh] w-[78vw] shrink-0 snap-center overflow-hidden rounded-2xl border border-gold/25 bg-espresso sm:w-[52vw] md:h-[68svh] md:w-[34vw]">
       <Image src={`/gallery/${item.file}`} alt={item.alt} fill sizes="(min-width:768px) 34vw, 78vw" className="object-cover" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
       <figcaption className="absolute inset-x-0 bottom-0 p-6">
         <span className="text-xs tracking-[0.25em] text-gold">0{i + 1} · {item.category.toUpperCase()}</span>
         <p className="mt-1 font-display text-2xl sm:text-3xl">{item.title}</p>
@@ -36,6 +39,8 @@ export function FeaturedShowcase() {
   const maxX = useMotionValue(0);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const x = useTransform([scrollYProgress, maxX], ([p, m]: number[]) => -p * m);
+  // section is exactly as tall as the scroll it needs: one screen + a fraction of the sideways travel
+  const height = useTransform(maxX, (m) => `calc(100svh + ${m * SCROLL_COST}px)`);
 
   useEffect(() => {
     if (!sticky) return;
@@ -70,7 +75,7 @@ export function FeaturedShowcase() {
   }
 
   return (
-    <section ref={sectionRef} className="section-ivory on-ivory grain relative" style={{ height: `${items.length * 55 + 45}vh` }}>
+    <motion.section ref={sectionRef} className="section-ivory on-ivory grain relative" style={{ height }}>
       <div className="sticky top-0 flex h-svh flex-col justify-center gap-10 overflow-hidden pt-[var(--nav-h)]">
         <div className="[&_.label]:text-walnut [&_a]:!text-ink [&_a]:!border-ink/40">{header}</div>
         <motion.div ref={trackRef} style={{ x }} className="flex gap-6 pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-24 will-change-transform">
@@ -78,6 +83,6 @@ export function FeaturedShowcase() {
         </motion.div>
         <Link href="/designs" className="sr-only">{t.home.allDesigns}</Link>
       </div>
-    </section>
+    </motion.section>
   );
 }

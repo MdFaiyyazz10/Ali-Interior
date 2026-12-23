@@ -165,3 +165,6 @@ Unique title and description per page, canonical links, Open Graph + Twitter sha
 - **WhatsApp opens but the message is empty:** make sure phone numbers in `data/business.ts` are exactly 10 digits.
 - **3D does not show on my phone:** that is intentional (see section 3). Use the "Try the 3D view" button on the Designs page.
 - **Changes not visible after editing a data file:** stop and restart `npm run dev`.
+- **I replaced a photo but the old one still shows:** Next.js caches resized images for a few hours. Stop the server, delete the `.next` folder (`rm -rf .next`), and start again. A new Vercel deployment always shows the new photo.
+
+To choose which photo represents which service on the Home bento and Services page, edit `servicePhotos` at the bottom of `data/gallery.ts`.

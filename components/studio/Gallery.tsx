@@ -10,7 +10,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export function Gallery() {
   const [cat, setCat] = useState<GalleryCategory | "All">("All");
   const d = t.designs;
-  const shown = gallery.filter((g) => cat === "All" || g.category === cat);
+  const shown = gallery.filter((g) => g.showInGallery !== false && (cat === "All" || g.category === cat));
   const chip = (active: boolean) =>
     `min-h-11 rounded-full border px-5 text-sm transition-colors ${active ? "border-walnut bg-ink text-gold-light" : "border-walnut/40 text-ink hover:border-ink"}`;
 
