@@ -11,6 +11,7 @@ export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    foundingDate: String(business.since),
     "@id": `${business.siteUrl}/#business`,
     name: business.name,
     alternateName: business.altName,

@@ -23,6 +23,8 @@ export const business = {
   name: "ALI INTERIOR",
   altName: "Ahmed Ali Plaster of Paris Designs",
   tagline: "Plaster of Paris | POP & PVC Specialist",
+  /** Year the business started. */
+  since: 1986,
   footerLine: "Quality Work • Best Rate • On Time Work",
   values: ["Quality Work", "Best Rate", "On Time Work"],
 

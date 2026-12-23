@@ -18,6 +18,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-2 text-xs uppercase tracking-[0.2em] text-gold/90">{business.tagline}</p>
+            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-champagne/70">Trusted since {business.since}</p>
             <p className="muted mt-6 max-w-sm text-[0.95rem]">{t.footer.blurb}</p>
             <p className="mt-6 text-[0.7rem] uppercase tracking-[0.18em] text-champagne/60">{business.altName}</p>
           </div>

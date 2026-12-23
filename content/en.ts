@@ -48,7 +48,7 @@ export const en = {
 
   home: {
     hero: {
-      eyebrow: "Plaster of Paris | POP & PVC Specialist · Nagpur",
+      eyebrow: "Since 1986 · POP & PVC Specialist · Nagpur",
       titleA: "Ceilings that",
       titleGlow: "glow",
       titleB: "Walls that speak.",
@@ -175,7 +175,7 @@ export const en = {
     metaDescription: "Meet the partners behind ALI INTERIOR (Ahmed Ali Plaster of Paris Designs), our workshop approach and the areas we serve in Nagpur.",
     label: "About us",
     title: "A Nagpur workshop that takes plaster seriously.",
-    intro: "ALI INTERIOR, also known as Ahmed Ali Plaster of Paris Designs, is a POP and PVC specialist working from Bhilgaon Road, Nagpur.",
+    intro: "ALI INTERIOR, also known as Ahmed Ali Plaster of Paris Designs, is a POP and PVC specialist working from Bhilgaon Road, Nagpur — trusted since 1986.",
     partnersLabel: "The partners",
     partnersTitle: "Two partners, one standard.",
     partnerRole: "Partner",
