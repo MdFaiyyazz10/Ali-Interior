@@ -64,7 +64,7 @@ export const en = {
     flutedText: "Vertical flutes in gypsum or PVC turn a flat wall into the room's centrepiece. Warm light along the edge does the rest.",
     featuredLabel: "Featured designs",
     featuredTitle: "A few ideas to begin with.",
-    featuredHint: "Scroll to explore",
+    featuredHint: "Swipe or use the arrows",
     allDesigns: "Open the Design Studio",
     processLabel: "How we work",
     processTitle: "Five clear steps, from visit to handover.",

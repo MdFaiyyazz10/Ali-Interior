@@ -69,6 +69,8 @@ export const servicePhotos: Record<string, string> = {
   "shera-sheet-work": "shera-02",
   "armstrong-ceiling": "armstrong-02",
   "bed-back-paneling": "wall-02",
+  "gypsum-wall-paneling": "wall-03",
+  "pvc-paneling": "wall-04",
 };
 
 /** Photo shown beside a Process step (0-based step number -> gallery id). */
