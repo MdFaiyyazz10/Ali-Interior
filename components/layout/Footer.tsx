@@ -5,6 +5,7 @@ import { formatPhone, telLink, waLink } from "@/lib/contact";
 import { Logo } from "./Logo";
 import { InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { BackToTop } from "./BackToTop";
+import { servicePages } from "@/content/servicePages";
 
 export function Footer() {
   const a = business.address;
@@ -30,14 +31,15 @@ export function Footer() {
                 {t.nav.links.map((l) => (
                   <li key={l.href}><Link href={l.href} className={linkCls}>{l.label}</Link></li>
                 ))}
+                <li><Link href="/areas" className={linkCls}>Areas we serve in Nagpur</Link></li>
               </ul>
             </nav>
 
             <div>
               <h2 className="label mb-4">{t.footer.servicesTitle}</h2>
               <ul className="text-[0.92rem]">
-                {business.services.slice(0, 8).map((s) => (
-                  <li key={s.id} className="py-1 text-champagne/75">{s.name}</li>
+                {servicePages.slice(0, 8).map((s) => (
+                  <li key={s.slug}><Link href={`/services/${s.slug}`} className="inline-flex min-h-8 items-center py-1 text-champagne/75 transition-colors hover:text-gold-light">{s.title}</Link></li>
                 ))}
                 <li className="py-1"><Link href="/services" className="text-gold underline-offset-4 hover:underline">+ all services</Link></li>
               </ul>
@@ -80,6 +82,7 @@ export function Footer() {
               <address className="not-italic">
                 <span className="label !text-[0.65rem]">{t.footer.visitTitle}</span>
                 <p className="mt-2 text-champagne/90">{a.line1}, {a.line2}, {a.city}, {a.state}</p>
+                <a href={business.mapLinkUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-gold underline-offset-4 hover:underline">View {business.name} on Google Maps</a>
               </address>
             </div>
             <BackToTop label={t.footer.backToTop} />

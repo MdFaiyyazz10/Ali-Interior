@@ -7,7 +7,8 @@
  * on the same page, and that no rating/review markup exists without real reviews.
  */
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
-const paths = ["/", "/services", "/designs", "/rates", "/process", "/about", "/contact"];
+const sitemapXml = await (await fetch(base + "/sitemap.xml")).text();
+const paths = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname || "/");
 const required = {
   HomeAndConstructionBusiness: ["name", "url", "image", "telephone", "address", "areaServed"],
   WebSite: ["name", "url"],

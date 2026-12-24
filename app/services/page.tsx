@@ -7,6 +7,8 @@ import { waLink } from "@/lib/contact";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceMedia } from "@/components/ui/ServiceMedia";
+import Link from "next/link";
+import { servicePageByServiceId } from "@/content/servicePages";
 import { Button } from "@/components/ui/Button";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -39,6 +41,13 @@ export default function ServicesPage() {
                   <div className="md:col-span-6">
                     <h2 className="display-md text-gold-gradient">{s.name}</h2>
                     <p className="muted mt-4 max-w-md text-lg">{desc[s.id]}</p>
+                    {servicePageByServiceId(s.id) && (
+                      <p className="mt-5">
+                        <Link href={`/services/${servicePageByServiceId(s.id)!.slug}`} className="text-gold underline underline-offset-4 hover:text-gold-light">
+                          {servicePageByServiceId(s.id)!.title}: details, process and rates
+                        </Link>
+                      </p>
+                    )}
                     <div className="mt-7">
                       <Button
                         href={waLink(business.primaryPhone, `Hello ALI INTERIOR, I would like to know more about ${s.name} in Nagpur.`)}

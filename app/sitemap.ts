@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
+import { servicePages } from "@/content/servicePages";
+import { publishedPosts } from "@/content/blog";
 
 const routes = [
   { path: "/", priority: 1 },
@@ -9,6 +11,9 @@ const routes = [
   { path: "/process", priority: 0.6 },
   { path: "/about", priority: 0.6 },
   { path: "/contact", priority: 0.8 },
+  { path: "/areas", priority: 0.6 },
+  ...servicePages.map((p) => ({ path: `/services/${p.slug}`, priority: 0.8 })),
+  ...(publishedPosts.length ? [{ path: "/blog", priority: 0.6 }, ...publishedPosts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.5 }))] : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
