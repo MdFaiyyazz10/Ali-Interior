@@ -49,11 +49,13 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(20,18,16,0.82),rgba(20,18,16,0.35)_55%,transparent)]" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <span className="label">{h.eyebrow}</span>
-          <h1 className="display-xl mt-6 max-w-5xl">
-            {h.titleA} <span className="text-gold-gradient italic">{h.titleGlow}</span>.
-            <br />
-            {h.titleB}
+          <h1>
+            <span className="label">{h.eyebrow}</span>
+            <span className="display-xl mt-6 block max-w-5xl">
+              {h.titleA} <span className="text-gold-gradient italic">{h.titleGlow}</span>.
+              <br />
+              {h.titleB}
+            </span>
           </h1>
           <p className="muted mt-6 max-w-xl text-base sm:text-lg">{h.sub}</p>
           <div className="mt-9 flex flex-wrap gap-4">

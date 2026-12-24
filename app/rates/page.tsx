@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta(t.rates.metaTitle, t.rates.metaDescri
 export default function RatesPage() {
   return (
     <>
-      <PageHero label={t.rates.label} title={t.rates.title} intro={`${t.rates.intro} ${RATES_DISCLAIMER}.`} />
+      <PageHero crumb={{ name: "Rate card", path: "/rates" }} label={t.rates.label} title={t.rates.title} intro={`${t.rates.intro} ${RATES_DISCLAIMER}.`} />
       <RateTable />
       <Estimator />
     </>

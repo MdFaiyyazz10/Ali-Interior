@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { business } from "@/data/business";
+import { absoluteUrl } from "@/lib/site";
 
 const routes = [
-  { path: "", priority: 1 },
+  { path: "/", priority: 1 },
   { path: "/services", priority: 0.9 },
   { path: "/designs", priority: 0.9 },
   { path: "/rates", priority: 0.8 },
@@ -13,5 +13,5 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return routes.map((r) => ({ url: `${business.siteUrl}${r.path}`, lastModified, changeFrequency: "monthly", priority: r.priority }));
+  return routes.map((r) => ({ url: absoluteUrl(r.path), lastModified, changeFrequency: "monthly", priority: r.priority }));
 }

@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta(t.designs.metaTitle, t.designs.metaDe
 export default function DesignsPage() {
   return (
     <>
-      <PageHero label={t.designs.label} title={t.designs.title} intro={t.designs.intro} />
+      <PageHero crumb={{ name: "Designs", path: "/designs" }} label={t.designs.label} title={t.designs.title} intro={t.designs.intro} />
       <CeilingStudio />
       <Gallery />
       <FinalCta />

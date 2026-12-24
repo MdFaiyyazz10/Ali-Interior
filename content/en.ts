@@ -47,8 +47,11 @@ export const en = {
   },
 
   home: {
+    metaTitle: "Ali Interior | POP False Ceiling, PVC & Gypsum Panels in Nagpur",
+    metaDescription:
+      "Ali Interior in Nagpur: POP false ceiling, gypsum ceiling, PVC panel, fluted wall panel, TV unit and wall punning work. Quality Work, Best Rate, On Time Work.",
     hero: {
-      eyebrow: "Since 1986 · POP & PVC Specialist · Nagpur",
+      eyebrow: "Ali Interior, Nagpur · Since 1986",
       titleA: "Ceilings that",
       titleGlow: "glow",
       titleB: "Walls that speak.",
@@ -77,9 +80,9 @@ export const en = {
   },
 
   services: {
-    metaTitle: "Services — POP False Ceiling, PVC Panel, Fluted Wall in Nagpur",
+    metaTitle: "POP, PVC & Gypsum Paneling Services in Nagpur | Ali Interior",
     metaDescription:
-      "POP false ceiling, gypsum wall paneling, PVC panel, wall punning, moulding, Armstrong ceiling, Shera sheet, TV unit, bed back paneling, fluted wall and POP jali work in Nagpur.",
+      "Ali Interior does POP false ceiling, gypsum wall paneling, PVC panel, fluted wall, TV unit and wall punning work in Nagpur. See each service and get a quote.",
     label: "Our services",
     title: "Twelve kinds of POP & PVC work, one workshop.",
     intro: "Honest descriptions of what each service is. For a price, check the rate card or ask for a site visit.",
@@ -101,9 +104,9 @@ export const en = {
   },
 
   designs: {
-    metaTitle: "Designs — Ceiling Studio & Gallery | POP Ceiling Designs Nagpur",
+    metaTitle: "POP Ceiling & Wall Panel Designs in Nagpur | Ali Interior",
     metaDescription:
-      "Try POP false ceiling designs in our 3D Ceiling Studio and browse ceilings, wall paneling, TV units, jali and moulding ideas from ALI INTERIOR, Nagpur.",
+      "Browse POP ceiling, wall paneling, bed back, TV unit, jali and moulding design ideas, or try the 3D Ceiling Studio, from Ali Interior in Nagpur.",
     label: "Designs",
     title: "See it before we build it.",
     intro: "Pick a ceiling type and a light tone, drag to look around, then send your choice to us on WhatsApp.",
@@ -123,9 +126,9 @@ export const en = {
   },
 
   rates: {
-    metaTitle: "Rate Card & Estimator — POP & PVC Ceiling Rates in Nagpur",
+    metaTitle: "POP & PVC Ceiling Rate Card in Nagpur | Ali Interior",
     metaDescription:
-      "ALI INTERIOR rate card for gypsum ceiling, PVC panel ceiling, fluted PVC, punning and more in Nagpur, plus a quick estimator. Estimate only, final price after site visit.",
+      "Ali Interior rate card for gypsum ceiling, PVC panel ceiling, fluted PVC and punning in Nagpur, plus an estimator. Estimates only; final price after site visit.",
     label: "Rate card",
     title: "Clear rates. No guesswork.",
     intro: "Our quotation with material, plus a quick estimator to get a rough number before the site visit.",
@@ -155,8 +158,9 @@ export const en = {
   },
 
   process: {
-    metaTitle: "Our Process — From Site Visit to Handover in Nagpur",
-    metaDescription: "How ALI INTERIOR works: site visit and measurement, design and quotation, advance and material, execution, finishing and handover.",
+    metaTitle: "Our Work Process: Site Visit to Handover | Ali Interior",
+    metaDescription:
+      "How Ali Interior works in Nagpur: site visit and measurement, design and quotation, advance and material, execution, finishing and handover, step by step.",
     label: "Our process",
     title: "Five steps. Nothing hidden.",
     intro: "Here is exactly what happens after you contact us.",
@@ -171,8 +175,9 @@ export const en = {
   },
 
   about: {
-    metaTitle: "About Us — POP & PVC Specialist in Nagpur",
-    metaDescription: "Meet the partners behind ALI INTERIOR (Ahmed Ali Plaster of Paris Designs), our workshop approach and the areas we serve in Nagpur.",
+    metaTitle: "About Ali Interior | POP & PVC Specialists in Nagpur",
+    metaDescription:
+      "Meet the partners behind Ali Interior (Ahmed Ali Plaster of Paris Designs), our workshop approach, and the Nagpur areas we serve from Bhilgaon Road.",
     label: "About us",
     title: "A Nagpur workshop that takes plaster seriously.",
     intro: "ALI INTERIOR, also known as Ahmed Ali Plaster of Paris Designs, is a POP and PVC specialist working from Bhilgaon Road, Nagpur — trusted since 1986.",
@@ -201,8 +206,9 @@ export const en = {
   },
 
   contact: {
-    metaTitle: "Contact — Call or WhatsApp for POP & PVC Work in Nagpur",
-    metaDescription: "Call or WhatsApp ALI INTERIOR for POP false ceiling, PVC panel and fluted wall work in Nagpur. Bhilgaon Road, Nagpur, Maharashtra.",
+    metaTitle: "Contact Ali Interior in Nagpur | Call or WhatsApp Us",
+    metaDescription:
+      "Call or WhatsApp Ali Interior for POP false ceiling, PVC panel and fluted wall work in Nagpur. Workshop on Bhilgaon Road, Nagpur. Send a photo to start.",
     label: "Contact",
     title: "Let's plan your ceiling.",
     intro: "Call, WhatsApp or fill the short form. It opens WhatsApp with your message ready to send.",

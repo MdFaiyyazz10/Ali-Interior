@@ -18,7 +18,7 @@ export default function AboutPage() {
   const a = t.about;
   return (
     <>
-      <PageHero label={a.label} title={a.title} intro={a.intro} />
+      <PageHero crumb={{ name: "About", path: "/about" }} label={a.label} title={a.title} intro={a.intro} />
 
       {/* Partners */}
       <section className="section-dark grain py-20 md:py-28">

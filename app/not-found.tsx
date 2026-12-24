@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { primaryWhatsApp } from "@/lib/contact";
 import { t } from "@/content";
+
+export const metadata: Metadata = { title: { absolute: "Page not found | Ali Interior" } };
 
 export default function NotFound() {
   return (

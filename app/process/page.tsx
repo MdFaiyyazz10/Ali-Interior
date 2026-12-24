@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta(t.process.metaTitle, t.process.metaDe
 export default function ProcessPage() {
   return (
     <>
-      <PageHero label={t.process.label} title={t.process.title} intro={t.process.intro} />
+      <PageHero crumb={{ name: "Process", path: "/process" }} label={t.process.label} title={t.process.title} intro={t.process.intro} />
       <ProcessSteps />
       <TrustStrip />
     </>

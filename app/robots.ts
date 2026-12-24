@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { business } from "@/data/business";
+import { IS_INDEXABLE, SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${business.siteUrl}/sitemap.xml`, host: business.siteUrl };
+  // Vercel preview / staging deployments must never be indexed.
+  if (!IS_INDEXABLE) return { rules: { userAgent: "*", disallow: "/" } };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE_URL}/sitemap.xml`, host: SITE_URL };
 }

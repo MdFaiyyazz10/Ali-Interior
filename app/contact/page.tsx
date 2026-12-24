@@ -17,7 +17,7 @@ export default function ContactPage() {
   const a = business.address;
   return (
     <>
-      <PageHero label={c.label} title={c.title} intro={c.intro} />
+      <PageHero crumb={{ name: "Contact", path: "/contact" }} label={c.label} title={c.title} intro={c.intro} />
 
       <section className="section-dark grain py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { business } from "@/data/business";
+import { IS_INDEXABLE, SITE_URL } from "@/lib/site";
 import { t } from "@/content";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -20,18 +21,15 @@ const display = Cormorant_Garamond({
 });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
-const description =
-  "ALI INTERIOR, Nagpur: POP false ceiling, gypsum ceiling, gypsum wall paneling, PVC panel, fluted wall panel, TV unit and POP jali work. Quality Work, Best Rate, On Time Work.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(business.siteUrl),
-  title: { default: `${business.name} | POP False Ceiling, PVC Panel & Fluted Wall in Nagpur`, template: `%s | ${business.name}` },
-  description,
+  metadataBase: new URL(SITE_URL),
+  title: { default: t.home.metaTitle, template: "%s" },
+  description: t.home.metaDescription,
   applicationName: business.name,
-  keywords: ["POP false ceiling Nagpur", "PVC panel Nagpur", "fluted wall panel Nagpur", "gypsum ceiling Nagpur", "POP design Nagpur", "Ahmed Ali Plaster of Paris Designs"],
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: business.name, locale: "en_IN", title: `${business.name} | ${business.tagline}`, description, url: "/" },
-  twitter: { card: "summary_large_image", title: `${business.name} | POP & PVC Specialist, Nagpur`, description },
+  // preview/staging deployments are noindex; production sets no robots restriction at all
+  ...(IS_INDEXABLE ? {} : { robots: { index: false, follow: false } }),
+  openGraph: { type: "website", siteName: business.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
   formatDetection: { telephone: true },
 };
 

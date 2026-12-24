@@ -23,7 +23,7 @@ export default function ServicesPage() {
   const desc = t.services.descriptions as Record<string, string>;
   return (
     <>
-      <PageHero label={t.services.label} title={t.services.title} intro={t.services.intro} />
+      <PageHero crumb={{ name: "Services", path: "/services" }} label={t.services.label} title={t.services.title} intro={t.services.intro} />
       <section className="section-dark grain py-10 md:py-20">
         <ol className="mx-auto max-w-7xl px-5 sm:px-8">
           {business.services.map((s, i) => (

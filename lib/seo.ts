@@ -1,4 +1,5 @@
 import { business } from "@/data/business";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { t } from "@/content";
 
@@ -12,12 +13,12 @@ export function localBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     foundingDate: String(business.since),
-    "@id": `${business.siteUrl}/#business`,
+    "@id": `${SITE_URL}/#business`,
     name: business.name,
     alternateName: business.altName,
     description: `${business.tagline}. POP false ceiling, gypsum wall paneling, PVC panel and fluted wall work in Nagpur.`,
-    url: business.siteUrl,
-    image: `${business.siteUrl}/opengraph-image`,
+    url: SITE_URL,
+    image: `${SITE_URL}/opengraph-image`,
     telephone: phones,
     address: {
       "@type": "PostalAddress",
@@ -48,12 +49,23 @@ export function faqJsonLd() {
   };
 }
 
-/** Per-page metadata: title/description + canonical + matching Open Graph URL/title. */
+/** Per-page metadata: absolute title/description + canonical + matching Open Graph/Twitter. Images come from each segment's opengraph-image. */
 export function pageMeta(title: string, description: string, path: string): Metadata {
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: business.name, locale: "en_IN", title: `${title} | ${business.name}`, description, url: path },
+    openGraph: { type: "website", siteName: business.name, locale: "en_IN", title, description, url: path },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+/** BreadcrumbList for inner pages. `trail` excludes Home, which is added first. */
+export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+  const all = [{ name: "Home", path: "/" }, ...trail];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })),
   };
 }
