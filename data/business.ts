@@ -41,6 +41,16 @@ export const business = {
   /** Which number the floating Call / WhatsApp buttons and the Home CTAs use. */
   primaryPhone: "8208962435",
 
+  /**
+   * Link to your Google Business Profile (the "Share" link or maps.app.goo.gl short link).
+   * Leave empty until you have it. NEXT_PUBLIC_GBP_URL in Vercel overrides this. It is added to the
+   * structured data `sameAs` only when filled in.
+   */
+  googleBusinessProfileUrl: "",
+
+  /** Leave empty unless you want a price band such as "₹₹" in search results. Not shown if empty. */
+  priceRange: "",
+
   instagram: [
     { handle: "ali_interior_", url: "https://www.instagram.com/ali_interior_/" },
     { handle: "mohammed.arif_ali", url: "https://www.instagram.com/mohammed.arif_ali/" },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { business } from "@/data/business";
 import { t } from "@/content";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, servicesListJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { waLink } from "@/lib/contact";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -23,6 +24,7 @@ export default function ServicesPage() {
   const desc = t.services.descriptions as Record<string, string>;
   return (
     <>
+      <JsonLd data={servicesListJsonLd()} />
       <PageHero crumb={{ name: "Services", path: "/services" }} label={t.services.label} title={t.services.title} intro={t.services.intro} />
       <section className="section-dark grain py-10 md:py-20">
         <ol className="mx-auto max-w-7xl px-5 sm:px-8">

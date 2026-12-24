@@ -10,7 +10,7 @@ import { FloatingActions } from "@/components/layout/FloatingActions";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CursorGlow } from "@/components/layout/CursorGlow";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -41,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a href="#main" className="skip-link">{t.nav.skip}</a>
         <JsonLd data={localBusinessJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <SmoothScroll />
         <CursorGlow />
         <Navbar />
